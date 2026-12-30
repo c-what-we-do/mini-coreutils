@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <errno.h>
+#include <stdlib.h>
 
 int main(int argc, char *argv[]) {
     if (argc < 2) {
@@ -14,9 +15,11 @@ int main(int argc, char *argv[]) {
         return 1;
     }
 
-    char buffer[128];
+    char *buffer = malloc(sizeof *file + 1);
 
     fread(buffer, sizeof *file, sizeof buffer, file);
 
     printf("%s", buffer);
+
+    free(buffer);
 }
